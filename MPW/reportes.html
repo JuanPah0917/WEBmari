@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPW - Reportes</title>
+  <link rel="stylesheet" href="reportes.css">
+</head>
+<body>
+
+  <nav class="sidebar">
+    <ul>
+      <li><a href="HOMEPAGE.html"><span>INICIO</span></a></li>
+      <li><a href="inventario.html"><img class="icon" src="imgMPW/caja-con-tapa-negra.png" alt="inventario"> <span>INVENTARIO</span></a></li>
+      <li><a href="ingreso.html"><img class="icon" src="imgMPW/anadir.png" alt="ingreso"> <span>INGRESO</span></a></li>
+      <li><a href="salida.html"><img class="icon rotate90" src="imgMPW/flecha-correcta.png" alt="salida"> <span>SALIDA</span></a></li>
+      <li><a href="reportes.html" class="active"><img class="icon" src="imgMPW/estadistico.png" alt="reportes"> <span>REPORTES</span></a></li>
+      <li><a href="configuracion.html"><img class="icon flip-horizontal" src="imgMPW/configuraciones.png" alt="configuracion"> <span>CONFIGURACIÓN</span></a></li>
+      <li><a href="alertas.html"><img class="icon" src="imgMPW/activo.png" alt="alertas"> <span>ALERTAS</span></a></li>
+    </ul>
+  </nav>
+
+  <main class="reportes">
+    <h1>REPORTES</h1>
+    <h2>Materiales usados</h2>
+
+    <div class="graficas-container">
+      <div class="grafica">
+        <h3>Materiales más usados</h3>
+        <canvas id="masUsados"></canvas>
+      </div>
+
+      <div class="grafica">
+        <h3>Materiales en reproceso</h3>
+        <canvas id="enReproceso"></canvas>
+      </div>
+
+      <div class="grafica">
+        <h3>Alertas</h3>
+        <canvas id="alertas"></canvas>
+      </div>
+    </div>
+
+    <div class="filtro-fechas">
+      <label for="desde">Desde:</label>
+      <input type="date" id="desde">
+      <label for="hasta">Hasta:</label>
+      <input type="date" id="hasta">
+      <button id="aplicar-filtro">Filtrar</button>
+    </div>
+  </main>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const labels = ['Pinza Kelly', 'Bisturí', 'Tijeras Mayo', 'Aspirador', 'Sonda'];
+      const dataMasUsados = [65, 82, 40, 25, 53];
+      const dataEnReproceso = [4, 8, 2, 5, 3];
+      const dataAlertas = [2, 0, 1, 3, 1];
+
+      const masUsadosChart = new Chart(document.getElementById('masUsados'), {
+        type: 'bar',
+        data: { labels, datasets: [{ data: dataMasUsados, backgroundColor: '#0077ff' }] },
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      const enReprocesoChart = new Chart(document.getElementById('enReproceso'), {
+        type: 'bar',
+        data: { labels, datasets: [{ data: dataEnReproceso, backgroundColor: '#FFD700' }] },
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      const alertasChart = new Chart(document.getElementById('alertas'), {
+        type: 'bar',
+        data: { labels, datasets: [{ data: dataAlertas, backgroundColor: '#E60000' }] },
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      document.getElementById('aplicar-filtro').addEventListener('click', () => {
+        masUsadosChart.data.datasets[0].data = labels.map(() => Math.floor(Math.random() * 100));
+        masUsadosChart.update();
+
+        enReprocesoChart.data.datasets[0].data = labels.map(() => Math.floor(Math.random() * 20));
+        enReprocesoChart.update();
+
+        alertasChart.data.datasets[0].data = labels.map(() => Math.floor(Math.random() * 10));
+        alertasChart.update();
+      });
+    });
+  </script>
+
+</body>
+</html>

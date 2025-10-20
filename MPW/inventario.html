@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MPW - Inventario</title>
+  <link rel="stylesheet" href="inventario.css" />
+</head>
+<body>
+  <nav class="sidebar">
+  <ul>
+    <li><a href="HOMEPAGE.html"><span>INICIO</span></a></li>
+    <li><a href="inventario.html"><img class="icon" src="imgMPW/caja-con-tapa-negra.png" alt="inventario"> <span>INVENTARIO</span></a></li>
+    <li><a href="ingreso.html"><img class="icon" src="imgMPW/anadir.png" alt="ingreso"> <span>INGRESO</span></a></li>
+    <li><a href="salida.html"><img class="icon rotate90" src="imgMPW/flecha-correcta.png" alt="salida"> <span>SALIDA</span></a></li>
+    <li><a href="reportes.html"><img class="icon" src="imgMPW/estadistico.png" alt="reportes"> <span>REPORTES</span></a></li>
+    <li><a href="configuracion.html"><img class="icon flip-horizontal" src="imgMPW/configuraciones.png" alt="configuracion"> <span>CONFIGURACIÓN</span></a></li>
+    <li><a href="alertas.html"><img class="icon" src="imgMPW/activo.png" alt="alertas"> <span>ALERTAS</span></a></li>
+  </ul>
+</nav>
+
+  <main class="content">
+    <h1>Inventario</h1>
+
+    <div class="search-bar">
+      <!-- id agregado: searchInput -->
+      <input type="text" id="searchInput" placeholder="Buscar material..." />
+    </div>
+
+    <div class="inventario-table" id="inventarioTable">
+  <a href="inventarioPK.html" class="item">
+    <div class="item-left">
+      <div class="estado verde"></div>
+      <span class="item-name">Pinza Kelly</span>
+    </div>
+    <span class="item-cantidad">92</span>
+  </a>
+
+  <a href="inventarioTDM.html" class="item">
+    <div class="item-left">
+      <div class="estado rojo"></div>
+      <span class="item-name">Tijeras de Mayo</span>
+    </div>
+    <span class="item-cantidad">2</span>
+  </a>
+
+  <a href="inventarioB.html" class="item">
+    <div class="item-left">
+      <div class="estado verde"></div>
+      <span class="item-name">Bisturí</span>
+    </div>
+    <span class="item-cantidad">82</span>
+  </a>
+
+  <a href="inventarioA.html" class="item">
+    <div class="item-left">
+      <div class="estado rojo"></div>
+      <span class="item-name">Aspirador</span>
+    </div>
+    <span class="item-cantidad">8</span>
+  </a>
+
+  <a href="inventarioS.html" class="item">
+    <div class="item-left">
+      <div class="estado verde"></div>
+      <span class="item-name">Sonda</span>
+    </div>
+    <span class="item-cantidad">53</span>
+  </a>
+</div>
+    </main>
+
+  <script>
+    // Selecciono los nodos al cargar
+    const input = document.getElementById("searchInput");
+    const items = document.querySelectorAll("#inventarioTable .item");
+
+    // Función que filtra
+    function filtrarInventario() {
+      const filtro = input.value.trim().toLowerCase();
+      items.forEach(item => {
+        const nombre = item.querySelector(".item-name").textContent.toLowerCase();
+        item.style.display = nombre.includes(filtro) ? "flex" : "none";
+      });
+    }
+
+    // Evento en el input (filtrado en tiempo real)
+    input.addEventListener("input", filtrarInventario);
+
+    // opcional: limpiar filtro cuando se carga la página
+    filtrarInventario();
+  </script>
+</body>
+</html>

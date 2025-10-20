@@ -1,0 +1,124 @@
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPW - Home</title>
+  <link rel="stylesheet" href="configuracion.css">
+</head>
+<body>
+  <nav class="sidebar">
+  <ul>
+    <li><a href="HOMEPAGE.html"><span>INICIO</span></a></li>
+    <li><a href="inventario.html"><img class="icon" src="imgMPW/caja-con-tapa-negra.png" alt="inventario"> <span>INVENTARIO</span></a></li>
+    <li><a href="ingreso.html"><img class="icon" src="imgMPW/anadir.png" alt="ingreso"> <span>INGRESO</span></a></li>
+    <li><a href="salida.html"><img class="icon rotate90" src="imgMPW/flecha-correcta.png" alt="salida"> <span>SALIDA</span></a></li>
+    <li><a href="reportes.html"><img class="icon" src="imgMPW/estadistico.png" alt="reportes"> <span>REPORTES</span></a></li>
+    <li><a href="configuracion.html"><img class="icon flip-horizontal" src="imgMPW/configuraciones.png" alt="configuracion"> <span>CONFIGURACIÓN</span></a></li>
+    <li><a href="alertas.html"><img class="icon" src="imgMPW/activo.png" alt="alertas"> <span>ALERTAS</span></a></li>
+  </ul>
+</nav>
+
+<main class="configuracion">
+  <h1>Configuración</h1>
+
+  <div class="config-card">
+
+    <!-- Bloque: Gestión de usuarios y roles -->
+    <div class="config-row">
+      <div class="config-left">
+        <h2>Gestión de usuarios y roles</h2>
+        <p class="config-sub">Administrar usuarios, permisos y roles del sistema.</p>
+      </div>
+      <div class="config-right">
+        <img src="imgMPW/proximo.png" alt="Usuarios" class="config-img">
+      </div>
+    </div>
+
+    <hr class="line">
+
+    <!-- Bloque: Preferencias de notificaciones -->
+    <div class="config-row">
+      <div class="config-left">
+        <h2>Preferencias de notificaciones</h2>
+        <p class="config-sub">Ajusta los canales y frecuencia de notificaciones.</p>
+      </div>
+      <div class="config-right">
+        <img src="imgMPW/proximo.png" alt="Notificaciones" class="config-img">
+      </div>
+    </div>
+
+    <hr class="line">
+
+    <!-- Bloque: Idioma y Tema -->
+    <div class="config-row">
+      <div class="config-left">
+        <h2>Opciones de idioma y tema</h2>
+
+        <div class="opcion">
+          <label for="idioma">Idioma</label>
+          <div class="opcion-controls">
+            <select id="idioma">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="opcion">
+          <label for="tema-toggle">Tema</label>
+          <div class="opcion-controls">
+            <div class="switch">
+              <input type="checkbox" id="tema-toggle" />
+              <label for="tema-toggle" class="switch-label"></label>
+            </div>
+            <span id="tema-actual" class="tema-actual">Claro</span>
+          </div>
+        </div>
+
+      </div>
+      <!-- Eliminamos imagen lateral (no va en este bloque) -->
+    </div>
+
+  </div>
+
+  <!-- Botón fuera del bloque -->
+  <div class="config-footer">
+    <button class="guardar-btn" id="guardar-config">Guardar cambios</button>
+  </div>
+</main>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const switchInput = document.getElementById("tema-toggle");
+  const html = document.documentElement;
+  const temaActual = document.getElementById("tema-actual");
+
+  // Función para aplicar tema y texto
+  function aplicarTema(tema) {
+    html.setAttribute("data-theme", tema);
+    temaActual.textContent = (tema === "dark") ? "Oscuro" : "Claro";
+    localStorage.setItem("tema", tema);
+  }
+
+  // Cargar tema previo si existe
+  const temaGuardado = localStorage.getItem("tema");
+  if (temaGuardado) {
+    aplicarTema(temaGuardado);
+    switchInput.checked = (temaGuardado === "dark");
+  } else {
+    aplicarTema("light"); // Tema por defecto
+  }
+
+  // Cambiar tema al togglear switch
+  switchInput.addEventListener("change", function() {
+    aplicarTema(this.checked ? "dark" : "light");
+  });
+});
+</script>
+
+
+
+
+</body>
+</html>

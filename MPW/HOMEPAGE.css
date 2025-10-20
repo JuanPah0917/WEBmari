@@ -1,0 +1,270 @@
+/* ===================== Sidebar ===================== */
+.sidebar {
+  position: fixed;
+  width: 323px;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #FBFBFB;
+  box-shadow: 0px 4px 9px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px; /* ajusta si quieres más espacio arriba */
+}
+
+/* == Lista del menú == */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+/* == Cada item == */
+.sidebar li {
+  margin: 8px 0; /* separacion entre items */
+}
+
+/* == Links con icono == */
+.sidebar a {
+  display: flex;
+  align-items: center;        /* icono y texto alineados */
+  gap: 16px;                  /* espacio entre icono y texto */
+  padding: 12px 24px;         /* padding superior/izq/der/inf */
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: #444444;
+  text-decoration: none;
+  text-align: left;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+  border-radius: 8px;
+}
+
+/* Iconos */
+.sidebar .icon {
+  width: 27px;    /* ajusta al tamaño que exportaste desde Figma */
+  height: 27px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  filter: none;   /* si quieres que los iconos estén en escala de grises: filter: grayscale(1) contrast(0.9) brightness(0.9); */
+}
+
+/* Transformaciones utilitarias (usa las clases en el HTML si lo necesitas) */
+.sidebar .icon.rotate90 { transform: rotate(90deg); }
+.sidebar .icon.rotate180 { transform: rotate(180deg); }
+.sidebar .icon.flip-horizontal { transform: scaleX(-1); }
+
+/* == Hover == */
+.sidebar a:hover {
+  background-color: #E0E0E0; /* color de fondo al pasar el cursor */
+  color: #000;               /* texto más oscuro */
+  transform: translateX(8px);/* “saltico” a la derecha */
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+}
+
+/* == Link activo == */
+.sidebar a.active,
+.sidebar a[aria-current="page"] {
+  background-color: #DADADA;
+  color: #000;
+}
+
+/* == Ajuste para texto largo (p. ej. "CONFIGURACIÓN") == */
+.sidebar a span {
+  display: inline-block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* == Responsive pequeño (opcional) == */
+@media (max-width: 800px) {
+  .sidebar { width: 80px; padding-top: 20px; }
+  .sidebar a { justify-content: center; padding: 10px; }
+  .sidebar a span { display: none; } /* colapsa texto si quieres solo iconos */
+}
+
+
+
+
+
+/* ==================== CONTENIDO PRINCIPAL ====================== */
+.content {
+  margin-left: 323px; /* deja espacio a la sidebar */
+  background: #FFFFFF;
+  min-height: 100vh;
+  padding: 50px 80px;
+  box-sizing: border-box;
+}
+
+/* Títulos */
+.content h1 {
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  color: #000;
+  margin-bottom: 30px;
+}
+
+.content h2 {
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  color: #444;
+  margin: 40px 0 20px;
+}
+
+/* ====== TARJETAS ====== */
+.cards-row {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #F5F4F1;
+  box-shadow: 0px 4px 4px rgba(0,0,0,0.05);
+  border-radius: 10px;
+  flex: 1;
+  min-width: 320px;
+  padding: 30px;
+  font-family: 'SF Pro Display', sans-serif;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0px 6px 12px rgba(0,0,0,0.1);
+}
+
+/* Títulos dentro de las cards */
+.card h3 {
+  font-weight: 600;
+  font-size: 30px;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+/* Números grandes */
+.number {
+  font-weight: 600;
+  font-size: 64px;
+  color: #000;
+  margin-bottom: 20px;
+}
+
+/* Tags (antiguos) */
+.tag {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.tag.green {
+  background-color: #00B737;
+}
+
+.tag.yellow {
+  background-color: #FFC004;
+}
+
+.tag.red {
+  background-color: #FF4B4B;
+}
+
+/* ===== CARD DE ALERTAS ===== */
+.card-alertas {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+/* Contenedor del icono + texto */
+.alerta-content {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* espacio entre icono y texto */
+  margin-top: 10px;
+}
+
+/* Icono del timbre */
+.alerta-icon {
+  width: 136px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* Texto "Bajo stock" */
+.alerta-texto {
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 36px;
+  color: #444444;
+}
+/* ===== ACCESOS RÁPIDOS ==== */
+.accesos-rapidos h2 {
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+.botones-rapidos {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.btn-rapido {
+  display: flex;
+  flex-direction: column; /* texto arriba, icono abajo */
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  height: 160px;
+  background: #FBFBFB;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 600;
+  font-size: 30px;
+  color: #444;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  padding: 15px 0;
+}
+
+/* ícono dentro del botón */
+.icono-rapido {
+  width: 40px;
+  height: 40px;
+  margin-top: 10px;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+/* Hover del botón */
+.btn-rapido:hover {
+  background: #0077ff;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-rapido:hover .icono-rapido {
+  transform: scale(1.1);
+  filter: brightness(0) invert(1); /* el ícono se pone blanco */
+}
+

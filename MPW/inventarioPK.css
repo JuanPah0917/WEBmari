@@ -1,0 +1,164 @@
+/* ===================== Sidebar ===================== */
+.sidebar {
+  position: fixed;
+  width: 323px;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #FBFBFB;
+  box-shadow: 0px 4px 9px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px; /* ajusta si quieres más espacio arriba */
+}
+
+/* == Lista del menú == */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+/* == Cada item == */
+.sidebar li {
+  margin: 8px 0; /* separacion entre items */
+}
+
+/* == Links con icono == */
+.sidebar a {
+  display: flex;
+  align-items: center;        /* icono y texto alineados */
+  gap: 16px;                  /* espacio entre icono y texto */
+  padding: 12px 24px;         /* padding superior/izq/der/inf */
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: #444444;
+  text-decoration: none;
+  text-align: left;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+  border-radius: 8px;
+}
+
+/* Iconos */
+.sidebar .icon {
+  width: 27px;    /* ajusta al tamaño que exportaste desde Figma */
+  height: 27px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  filter: none;   /* si quieres que los iconos estén en escala de grises: filter: grayscale(1) contrast(0.9) brightness(0.9); */
+}
+
+/* Transformaciones utilitarias (usa las clases en el HTML si lo necesitas) */
+.sidebar .icon.rotate90 { transform: rotate(90deg); }
+.sidebar .icon.rotate180 { transform: rotate(180deg); }
+.sidebar .icon.flip-horizontal { transform: scaleX(-1); }
+
+/* == Hover == */
+.sidebar a:hover {
+  background-color: #E0E0E0; /* color de fondo al pasar el cursor */
+  color: #000;               /* texto más oscuro */
+  transform: translateX(8px);/* “saltico” a la derecha */
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+}
+
+/* == Link activo == */
+.sidebar a.active,
+.sidebar a[aria-current="page"] {
+  background-color: #DADADA;
+  color: #000;
+}
+
+/* == Ajuste para texto largo (p. ej. "CONFIGURACIÓN") == */
+.sidebar a span {
+  display: inline-block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* == Responsive pequeño (opcional) == */
+@media (max-width: 800px) {
+  .sidebar { width: 80px; padding-top: 20px; }
+  .sidebar a { justify-content: center; padding: 10px; }
+  .sidebar a span { display: none; } /* colapsa texto si quieres solo iconos */
+}
+
+
+/* ========================== Contenedor principal =========================== */
+main {
+  margin-left: 323px; /* deja espacio para la sidebar */
+  padding: 60px 80px;
+  font-family: 'SF Pro Display', sans-serif;
+  color: #000;
+}
+
+/* ====== INVENTARIO DETALLE ====== */
+.inventario-detalle {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  padding: 60px 120px;
+  color: #000;
+}
+
+.inventario-detalle h1 {
+  font-weight: 700;
+  font-size: 48px;
+  margin-bottom: 40px;
+}
+
+/* Botón Disponible */
+.tag-disponible {
+  display: inline-block;
+  background: #00B737;
+  color: #fff;
+  font-weight: 600;
+  font-size: 24px;
+  padding: 10px 30px;
+  border-radius: 10px;
+  margin-bottom: 60px;
+}
+
+/* Bloques de información */
+.bloque {
+  margin-bottom: 60px;
+}
+
+.bloque h3 {
+  font-weight: 600;
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.numero {
+  font-weight: 600;
+  font-size: 96px;
+  line-height: 1.1;
+  margin-top: 10px;
+}
+
+.detalle {
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1.3;
+  color: #313131;
+}
+
+.historial {
+  display: flex;
+  gap: 60px;
+  font-size: 36px;
+  font-weight: 500;
+  color: #313131;
+}
+
+.historial p {
+  margin: 0;
+  line-height: 1.4;
+}
+

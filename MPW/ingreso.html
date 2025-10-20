@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPW - Home</title>
+  <link rel="stylesheet" href="ingreso.css">
+</head>
+<body>
+  <nav class="sidebar">
+  <ul>
+    <li><a href="HOMEPAGE.html"><span>INICIO</span></a></li>
+    <li><a href="inventario.html"><img class="icon" src="imgMPW/caja-con-tapa-negra.png" alt="inventario"> <span>INVENTARIO</span></a></li>
+    <li><a href="ingreso.html"><img class="icon" src="imgMPW/anadir.png" alt="ingreso"> <span>INGRESO</span></a></li>
+    <li><a href="salida.html"><img class="icon rotate90" src="imgMPW/flecha-correcta.png" alt="salida"> <span>SALIDA</span></a></li>
+    <li><a href="reportes.html"><img class="icon" src="imgMPW/estadistico.png" alt="reportes"> <span>REPORTES</span></a></li>
+    <li><a href="configuracion.html"><img class="icon flip-horizontal" src="imgMPW/configuraciones.png" alt="configuracion"> <span>CONFIGURACIÓN</span></a></li>
+    <li><a href="alertas.html"><img class="icon" src="imgMPW/activo.png" alt="alertas"> <span>ALERTAS</span></a></li>
+  </ul>
+</nav>
+
+
+    <!-- Contenido principal -->
+  <main class="content">
+    <h1>Ingreso de Material</h1>
+
+    <form class="form-ingreso">
+      <div class="form-group">
+        <label for="nombre">Nombre del Material</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ingrese el nombre del material">
+      </div>
+
+      <div class="form-group">
+        <label for="codigo">Código</label>
+        <input type="text" id="codigo" name="codigo" placeholder="Ingrese el código">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado">
+            <option value="">Seleccione un estado</option>
+            <option value="esteril">Estéril</option>
+            <option value="reproceso">Reproceso</option>
+            <option value="Stock">Stock</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha">Fecha de Ingreso</label>
+          <input type="date" id="fecha" name="fecha">
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="guardar">Guardar</button>
+        <button type="button" class="cancelar">Cancelar</button>
+
+      </div>
+    </form>
+</main>
+
+
+  </main>
+</body>
+</html>

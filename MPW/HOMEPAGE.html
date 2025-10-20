@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPW - Home</title>
+  <link rel="stylesheet" href="HOMEPAGE.css">
+</head>
+<body>
+  <nav class="sidebar">
+  <ul>
+    <li><a href="HOMEPAGE.html"><span>INICIO</span></a></li>
+    <li><a href="inventario.html"><img class="icon" src="imgMPW/caja-con-tapa-negra.png" alt="inventario"> <span>INVENTARIO</span></a></li>
+    <li><a href="ingreso.html"><img class="icon" src="imgMPW/anadir.png" alt="ingreso"> <span>INGRESO</span></a></li>
+    <li><a href="salida.html"><img class="icon rotate90" src="imgMPW/flecha-correcta.png" alt="salida"> <span>SALIDA</span></a></li>
+    <li><a href="reportes.html"><img class="icon" src="imgMPW/estadistico.png" alt="reportes"> <span>REPORTES</span></a></li>
+    <li><a href="configuracion.html"><img class="icon flip-horizontal" src="imgMPW/configuraciones.png" alt="configuracion"> <span>CONFIGURACIÓN</span></a></li>
+    <li><a href="alertas.html"><img class="icon" src="imgMPW/activo.png" alt="alertas"> <span>ALERTAS</span></a></li>
+  </ul>
+</nav>
+
+
+<main class="content">
+  <h1>INICIO</h1>
+  <h2>Resumen de Materiales</h2>
+
+  <section class="cards-row">
+    <div class="card">
+      <h3>Materiales en Stock</h3>
+      <p class="number">128</p>
+      <div class="tag green">Estéril</div>
+    </div>
+
+    <div class="card">
+      <h3>Materiales en Reproceso</h3>
+      <p class="number">16</p>
+      <div class="tag yellow">Reproceso</div>
+    </div>
+
+    <div class="card card-alertas">
+  <h3>Alertas</h3>
+  <div class="alerta-content">
+    <img src="imgMPW/TIMBRE.png" alt="Alerta" class="alerta-icon">
+    <span class="alerta-texto">Bajo stock</span>
+  </div>
+</div>
+
+  </section>
+
+  <section class="accesos-rapidos">
+  <h2>Accesos Rápidos</h2>
+  <div class="botones-rapidos">
+    <a href="ingreso.html" class="btn-rapido">
+      <span>Ingreso</span>
+      <img src="imgMPW/anadir.png" alt="Ingreso" class="icono-rapido">
+    </a>
+
+    <a href="salida.html" class="btn-rapido">
+      <span>Salida</span>
+      <img src="imgMPW/flecha-correcta.png" alt="Salida" class="icono-rapido">
+    </a>
+
+    <a href="reportes.html" class="btn-rapido">
+      <span>Reportes</span>
+      <img src="imgMPW/estadistico.png" alt="Reportes" class="icono-rapido">
+    </a>
+
+    <a href="inventario.html" class="btn-rapido">
+      <span>Inventario</span>
+      <img src="imgMPW/caja-con-tapa-negra.png" alt="Inventario" class="icono-rapido">
+    </a>
+  </div>
+</section>
+
+
+</main>
+
+</body>
+</html>
